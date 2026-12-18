@@ -22,6 +22,10 @@ Never run Unity tests or request approval to run Unity tests unless John explici
 
 For every review, report defects grounded in a realistic current or future use of the actual product. Future chapters and planned features count when they exercise the documented mechanics. Do not manufacture sequences that the product's UI or lifecycle cannot permit merely because public APIs could be called that way. Every finding must identify the plausible product path and its observable incorrect consequence; speculative risks and implementation preferences are not defects.
 
+# Supported Fix Rule
+
+Always investigate the proper, supported fix before proposing a solution. When a proper fix exists, do not suggest hacks, workarounds, or warning suppression.
+
 # Remember Rule
 
 When John says to "remember" an instruction, persist it in this `AGENTS.md` file during the same response. Acknowledging or promising to follow it only in the current conversation does not satisfy the request.
