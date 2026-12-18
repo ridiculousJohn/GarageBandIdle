@@ -190,6 +190,7 @@ namespace RidiculousGaming.GarageBandIdle
     // doc 12.7). Compiled at Build like every other static half, so the
     // membership read behind every seam is a link read and never a search
     // (12.14.8).
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public sealed class MembershipPlan
     {
         private static readonly GroupDefinition[] None = Array.Empty<GroupDefinition>();
@@ -264,6 +265,7 @@ namespace RidiculousGaming.GarageBandIdle
     // subtree is walked to discover what it declares - at load, once, which is
     // exactly the exception 12.14.8 grants validation and for the same reason:
     // it is what lets every runtime read trust the plan it already holds.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class GatherCompiler
     {
         // The one holder every chapter's game_speed plan is filed under. The

@@ -13,7 +13,10 @@ namespace RidiculousGaming.Utilities
 {
     public static class SingletonManager
     {
+        // ClearOnLoadRuntime resets both fields and reattaches the quitting handler together.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         private static readonly Dictionary<Type, MonoBehaviour> _instances = new();
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         private static bool _quitting = false;
 
         static SingletonManager()

@@ -27,12 +27,12 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // run token is what keeps it off the paths the first run deleted.
         // Nothing about the importer needs this - a repeat import into a live
         // folder is exactly what the idempotence test covers.
-        private static string SandboxRoot;
-        private static string sandbox;
-        private static string ContentDirectory => sandbox + "/Content";
-        private static string ObjectRoot => sandbox + "/Objects";
+        private string SandboxRoot;
+        private string sandbox;
+        private string ContentDirectory => sandbox + "/Content";
+        private string ObjectRoot => sandbox + "/Objects";
 
-        private static ChapterJsonImporter.Options Options() => new()
+        private ChapterJsonImporter.Options Options() => new()
         {
             ContentDirectory = ContentDirectory,
             AssetRoot = ObjectRoot,
@@ -123,21 +123,21 @@ namespace RidiculousGaming.GarageBandIdle.Tests
             AssetDatabase.Refresh();
         }
 
-        private static void Write(string name, string json)
+        private void Write(string name, string json)
         {
             File.WriteAllText(ContentDirectory + "/" + name, json);
             AssetDatabase.Refresh();
         }
 
-        private static void WritePair()
+        private void WritePair()
         {
             Write("root.json", RootJson);
             Write("ch1.json", ChapterJson);
         }
 
-        private static void Import() => ChapterJsonImporter.Import(Options());
+        private void Import() => ChapterJsonImporter.Import(Options());
 
-        private static T Load<T>(string path) where T : UnityEngine.Object =>
+        private T Load<T>(string path) where T : UnityEngine.Object =>
             AssetDatabase.LoadAssetAtPath<T>(ObjectRoot + "/" + path);
 
         // ---- the happy path ----
@@ -505,7 +505,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
 
         // The encore modifier's compound condition and its two children, as
         // the ids their host holds for them.
-        private static long[] EncoreReferenceIds()
+        private long[] EncoreReferenceIds()
         {
             var encore = Load<ModifierDefinition>("root/Modifiers/encore.asset");
             var any = (Any)encore.appliesWhen;
@@ -651,7 +651,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
             ]
         }";
 
-        private static void WriteSectionsPair()
+        private void WriteSectionsPair()
         {
             Write("root.json", RootJson);
             Write("ch1.json", SectionsJson);

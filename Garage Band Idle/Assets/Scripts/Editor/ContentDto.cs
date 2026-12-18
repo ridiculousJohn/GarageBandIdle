@@ -498,6 +498,7 @@ namespace RidiculousGaming.GarageBandIdle.Editor
     // The `type` field names the class; the DTO it maps to is the same name
     // plus Dto. Registered explicitly rather than reflected, so a class that
     // is not authorable stays unauthorable.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     internal static class KindRegistry
     {
         public static readonly Dictionary<string, Type> Conditions = new()

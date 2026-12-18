@@ -7,6 +7,7 @@ namespace RidiculousGaming.GarageBandIdle
     // holding one, listed explicitly here the way KindRegistry lists every kind
     // and ModuleWidgetFactory.Answers every prefabId. Nothing is constructed to
     // ask - a check reads only the composed content.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class CodeReferences
     {
         private static readonly Action<ValidationContext>[] Checks =

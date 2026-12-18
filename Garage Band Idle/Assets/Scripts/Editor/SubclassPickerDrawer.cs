@@ -15,6 +15,7 @@ namespace RidiculousGaming.GarageBandIdle.EditorTools
     // fields are drawn by iterating child properties (never PropertyField on
     // the reference itself, which would recurse back into this drawer).
     [CustomPropertyDrawer(typeof(SubclassPickerAttribute))]
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class SubclassPickerDrawer : PropertyDrawer
     {
         private const string NoneLabel = "(none)";

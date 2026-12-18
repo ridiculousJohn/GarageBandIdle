@@ -19,11 +19,11 @@ namespace RidiculousGaming.GarageBandIdle.Tests
     // whichever edited last.
     public class Chapter1ContentTests
     {
-        private static RootDefinition root;
-        private static ChapterDefinition ch1;
-        private static ChapterDefinition ch2;
-        private static TierDefinition tier1;
-        private static ComposedContent content;
+        private RootDefinition root;
+        private ChapterDefinition ch1;
+        private ChapterDefinition ch2;
+        private TierDefinition tier1;
+        private ComposedContent content;
 
         [OneTimeSetUp]
         public void LoadTheImportedPair()
@@ -726,14 +726,14 @@ namespace RidiculousGaming.GarageBandIdle.Tests
 
         // "prefabId boundContent @normalizedScope" per module, in order - one
         // string, because the three answers only mean anything together.
-        private static string[] Modules(int section) =>
+        private string[] Modules(int section) =>
             ch1.sections[section].modules
                 .Select(m => $"{m.prefabId} {(m.content == null ? "-" : m.content.Id)} @{m.scope.Id}")
                 .ToArray();
 
-        private static EventDefinition Event(string id) => Find(tier1.events, id);
+        private EventDefinition Event(string id) => Find(tier1.events, id);
 
-        private static string[] Rewards(string id) =>
+        private string[] Rewards(string id) =>
             Event(id).rewards.Select(a => a switch
             {
                 AddModifier grant => $"AddModifier {grant.modifier.Id}",

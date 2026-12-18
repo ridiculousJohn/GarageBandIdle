@@ -80,6 +80,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // (an item scheduled on one stays pending across editor updates, and
         // queueing a player loop update does not run it). It is internal, so
         // it is reached by name, and every frame here runs it once.
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         private static readonly MethodInfo UpdatePanels = typeof(PanelSettings).Assembly
             .GetType("UnityEngine.UIElements.UIElementsRuntimeUtility")
             ?.GetMethod("UpdatePanels", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic,

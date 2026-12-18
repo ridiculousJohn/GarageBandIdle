@@ -8,6 +8,7 @@ namespace RidiculousGaming.GarageBandIdle.UI
     // to controller construction: the registry SO stays the home of the assets,
     // code stays the home of the behavior, and a new widget type is a UXML, a
     // line here, and a registry entry (design doc 12.11).
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class ModuleWidgetFactory
     {
         private static readonly Dictionary<string, Func<VisualElement, ModuleRegistry, IStoryOpener,

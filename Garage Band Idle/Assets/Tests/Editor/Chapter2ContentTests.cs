@@ -19,11 +19,11 @@ namespace RidiculousGaming.GarageBandIdle.Tests
     // edited last.
     public class Chapter2ContentTests
     {
-        private static RootDefinition root;
-        private static ChapterDefinition ch1;
-        private static ChapterDefinition ch2;
-        private static TierDefinition tier2;
-        private static ComposedContent content;
+        private RootDefinition root;
+        private ChapterDefinition ch1;
+        private ChapterDefinition ch2;
+        private TierDefinition tier2;
+        private ComposedContent content;
 
         [OneTimeSetUp]
         public void LoadTheImportedRoster()
@@ -624,7 +624,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
 
         // "prefabId boundContent @normalizedScope" per module, in order - one
         // string, because the three answers only mean anything together.
-        private static string[] Modules(int section) =>
+        private string[] Modules(int section) =>
             ch2.sections[section].modules
                 .Select(m => $"{m.prefabId} {(m.content == null ? "-" : m.content.Id)} @{m.scope.Id}")
                 .ToArray();

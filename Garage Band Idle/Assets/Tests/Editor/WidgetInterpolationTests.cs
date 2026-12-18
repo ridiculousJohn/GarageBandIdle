@@ -20,6 +20,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // row - the factory takes the opener because only StoryRowUI reads it.
         private sealed class NoStories : IStoryOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoStories Instance = new();
 
             public void OpenStory(Story.StoryBeatDefinition beat, ScopeState scope) { }
@@ -30,6 +31,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // in this suite is pressed at all.
         private sealed class NoInfos : IGeneratorInfoOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoInfos Instance = new();
 
             public void OpenGeneratorInfo(Economy.GeneratorDefinition generator, ScopeState scope) { }
@@ -39,6 +41,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // nothing for the same reason.
         private sealed class NoAutomations : IAutomationOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoAutomations Instance = new();
 
             public void OpenAutomation(Economy.GroupDefinition group, ScopeState scope) { }
@@ -48,6 +51,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // for the same reason.
         private sealed class NoDetails : IUpgradeDetailsOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoDetails Instance = new();
 
             public void OpenUpgradeDetails(Economy.UpgradeDefinition upgrade, ScopeState scope) { }
@@ -57,6 +61,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // for the same reason.
         private sealed class NoRungs : IRungOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoRungs Instance = new();
 
             public void OpenRungInfo(Rung rung) { }
@@ -68,6 +73,7 @@ namespace RidiculousGaming.GarageBandIdle.Tests
         // answered by nothing for the same reason.
         private sealed class NoToasts : IToastOpener
         {
+            [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
             public static readonly NoToasts Instance = new();
 
             public void OpenToast(Economy.ThresholdEffect effect) { }

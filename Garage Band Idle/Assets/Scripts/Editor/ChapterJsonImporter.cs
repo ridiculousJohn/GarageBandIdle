@@ -28,6 +28,7 @@ namespace RidiculousGaming.GarageBandIdle.Editor
     // document with persisted neighbours would put two generations of one
     // declaration in one tree, and identity-based ownership rightly refuses to
     // call those the same asset.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class ChapterJsonImporter
     {
         public const string ContentPath = "Assets/Content";

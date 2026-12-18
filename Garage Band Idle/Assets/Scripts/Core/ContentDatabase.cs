@@ -71,7 +71,7 @@ namespace RidiculousGaming.GarageBandIdle
                 throw;
             }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_ENABLE_CHECKS
             var report = database.Validate();
             if (report.HasErrors)
             {

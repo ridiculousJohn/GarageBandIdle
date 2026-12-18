@@ -14,6 +14,9 @@ namespace BreakInfinity
 #if UNITY_2017_1_OR_NEWER
     [Serializable]
 #endif
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public struct BigDouble : IFormattable, IComparable, IComparable<BigDouble>, IEquatable<BigDouble>
     {
         public const double Tolerance = 1e-18;
@@ -1007,6 +1010,9 @@ namespace BreakInfinity
         private struct PrivateConstructorArg { }
     }
 
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class BigMath
     {
         private static readonly Random Random = new Random();

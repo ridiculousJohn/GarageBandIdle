@@ -24,6 +24,7 @@ namespace RidiculousGaming.GarageBandIdle.Save
     // corrupted version byte reads as corruption, never as a different schema -
     // and verification never depends on re-serialization canonicalization. No
     // grants, no derived values, no replay of actions.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public static class SaveSystem
     {
         public const int CurrentSchemaVersion = 1;
